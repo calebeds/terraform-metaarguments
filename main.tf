@@ -14,6 +14,38 @@ locals {
   }
 }
 
+resource "google_compute_firewall" "rules" {
+  project = "affordable-dev-project-493515"
+  name = "my-firewall-rule"
+  network = "default"
+  description = "Creates a firewall rule targeting tagged instances"
+  source_ranges = ["0.0.0.0/0"]
+
+#   allow {
+#     protocol = "tcp"
+#     ports = ["80", "8080"]
+#   }
+
+#   allow {
+#     protocol = "tcp"
+#     ports = ["22"]
+#   }
+
+#   allow {
+#     protocol = "tcp"
+#     ports = ["443"]
+#   }
+
+  dynamic "allow" {
+    for_each = var.allow_list
+    content {
+      protocol = allow.value.protocol
+      ports = allow.value.ports
+    }
+  }
+}
+
+
 resource "google_compute_instance" "main" {
   for_each = var.virtual_machines1
   name = each.key
