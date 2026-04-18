@@ -14,3 +14,15 @@ variable "virtual_machines2" {
     "ce2-map" = {vm_type = "e2-medium", zone = "us-west1-b"}
   }
 }
+
+variable "virtual_machines3" {
+  type = map(object({
+    vm_type = string
+    zone = string 
+  }))
+
+  default = {
+    "ce1-module" = {vm_type = "e2-small", zone = "us-west1-a"},
+    "ce2-module" = {vm_type = "e2-medium", zone = "us-west1-b"}
+  }
+}

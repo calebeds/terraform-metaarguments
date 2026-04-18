@@ -50,3 +50,12 @@ resource "google_compute_instance" "main2" {
   }
 }
 
+module "configured_compute_engine" {
+  for_each = var.virtual_machines3
+  source = "./modules/affordable-compute-engine"
+  ce_name = each.key
+  machine_type = each.value.vm_type
+  zone = each.value.zone
+  image = "debian-cloud/debian-11"
+}
+
